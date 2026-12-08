@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Mini Quiz Sistem Operasi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="screen home-screen" id="home-view" aria-label="Pilih mode">
+        <button class="mode-button study-button" type="button" data-view="study">STUDY MODE</button>
+        <button class="mode-button exam-button" type="button" data-view="exam">EXAM MODE</button>
+      </section>
+
+      <section class="content-screen" id="quiz-view" aria-labelledby="question-text" hidden>
+        <header class="quiz-header">
+          <button class="text-button" type="button" data-action="exit">HOME</button>
+          <p class="mode-indicator" id="mode-indicator"></p>
+          <p class="timer" id="exam-timer" aria-live="off" hidden></p>
+        </header>
+        <div class="quiz-content">
+          <div class="progress-labels">
+            <span id="question-position"></span>
+            <span id="progress-caption"></span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Progres soal" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <article class="question-card">
+            <div class="question-tags">
+              <span id="practical-label"></span>
+              <span id="topic-label"></span>
+              <span id="difficulty-label"></span>
+            </div>
+            <h1 id="question-text"></h1>
+            <p class="question-reference" id="question-reference"></p>
+            <form id="answer-form">
+              <label for="answer-input">Jawaban</label>
+              <input id="answer-input" name="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+              <div class="answer-feedback" id="answer-feedback" role="status" aria-live="polite" hidden>
+                <strong id="feedback-title"></strong>
+                <p id="correct-answer"></p>
+                <p id="explanation-text"></p>
+              </div>
+              <div class="question-actions">
+                <button class="primary-button" id="submit-answer" type="submit">SUBMIT ANSWER</button>
+                <button class="primary-button" id="next-question" type="button" data-action="next" hidden></button>
+              </div>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-screen result-screen" id="result-view" aria-labelledby="result-title" hidden>
+        <div class="result-content">
+          <p class="eyebrow" id="result-mode"></p>
+          <h1 id="result-title">Result</h1>
+          <p class="result-category" id="result-category"></p>
+          <p class="storage-notice" id="storage-notice" role="status" hidden></p>
+          <dl class="result-grid">
+            <div><dt>Total soal</dt><dd id="result-total"></dd></div>
+            <div><dt>Benar</dt><dd id="result-correct"></dd></div>
+            <div><dt>Salah</dt><dd id="result-incorrect"></dd></div>
+            <div><dt>Tidak dijawab</dt><dd id="result-unanswered"></dd></div>
+            <div><dt>Nilai akhir</dt><dd id="result-score"></dd></div>
+            <div><dt>Akurasi</dt><dd id="result-accuracy"></dd></div>
+            <div><dt>Waktu pengerjaan</dt><dd id="result-duration"></dd></div>
+          </dl>
+          <section class="review-section" aria-labelledby="review-title">
+            <h2 id="review-title">Review jawaban</h2>
+            <div class="review-list" id="review-list"></div>
+          </section>
+          <div class="result-actions">
+            <button class="primary-button" type="button" data-action="retry">TRY AGAIN</button>
+            <button class="secondary-button" type="button" data-action="home">HOME</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen error-screen" id="error-view" role="alert" aria-live="assertive" hidden>
+        <p>Bank soal tidak berhasil dimuat. Jalankan aplikasi melalui local development server dan periksa file data.</p>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="exit-modal" hidden>
+      <section class="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="exit-title" aria-describedby="exit-description">
+        <h2 id="exit-title">Keluar dari ujian?</h2>
+        <p id="exit-description">Progres ujian ini tidak akan disimpan.</p>
+        <div class="modal-actions">
+          <button class="secondary-button" type="button" data-action="stay">LANJUTKAN UJIAN</button>
+          <button class="primary-button" type="button" data-action="confirm-exit">KELUAR</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
