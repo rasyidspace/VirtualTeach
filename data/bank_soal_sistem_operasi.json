@@ -3,61 +3,785 @@
     "title": "Bank Soal Mini Quiz Sistem Operasi",
     "source": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
     "language": "id",
-    "version": "1.1-audit-pass-1",
-    "questionCount": 139,
+    "version": "2.0-lecturer-style",
+    "questionCount": 200,
     "notes": [
-      "Seluruh materi dan jawaban disusun berdasarkan modul yang diberikan.",
-      "Soal berbentuk instruksi singkat dengan target satu command, syntax, atau satu baris script.",
-      "Praktikum 1 tidak diberi soal syntax karena materinya berupa instalasi Windows 7 berbasis GUI.",
-      "Pemeriksaan jawaban perlu melakukan normalisasi whitespace dan opsi tanda kutip tanpa mengubah makna command."
+      "40 contoh dari pengguna dimasukkan sebagai dasar gaya soal; 160 soal lain dipilih dan direvisi dari kandidat bank lama serta ditambah dari contoh command modul.",
+      "Gaya soal berupa instruksi langsung, pelengkapan perintah, analisis atribut, dan perubahan permission.",
+      "Materi hanya bersumber dari modul Praktikum Sistem Operasi PCR 2014 dan contoh soal pengguna.",
+      "Praktikum 1 tidak diberi soal command karena berisi instalasi Windows 7 berbasis GUI.",
+      "Validasi jawaban menggunakan acceptedAnswers; normalisasi hanya trim dan collapse whitespace, karakter syntax tidak diubah.",
+      "Setiap soal permission menggunakan feedbackRule permission_calculation."
     ],
     "audit": {
-      "status": "reviewed_against_source_draft",
-      "reviewedPracticals": [
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20
+      "previousBankQuestionsReviewed": 139,
+      "userExamplesIncluded": 40,
+      "totalQuestions": 200,
+      "practicalDistribution": {
+        "2": 2,
+        "3": 28,
+        "4": 15,
+        "5": 20,
+        "6": 14,
+        "7": 12,
+        "8": 8,
+        "9": 12,
+        "10": 15,
+        "11": 7,
+        "12": 8,
+        "13": 6,
+        "14": 6,
+        "15": 7,
+        "16": 6,
+        "17": 7,
+        "18": 12,
+        "19": 11,
+        "20": 4
+      },
+      "corrections": [
+        "History !150 diganti dengan !!88 sesuai contoh eksplisit pada modul.",
+        "Permission 641 dijelaskan sebagai rw-r----x.",
+        "Permission simbol dihitung per kelompok user/group/other."
       ],
-      "reviewedSource": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
-      "reviewNotes": [
-        "Command, syntax, and exercise examples were cross-checked against the relevant practical sections.",
-        "SO-016-002 was corrected from du -s to du -sh to satisfy both summary and human-readable output requested by the module.",
-        "SO-017-001 was narrowed to the basic ps status command; it no longer claims that bare ps lists every process.",
-        "Praktikum 1 remains excluded because its contents are GUI-based Windows 7 installation steps, not command/syntax exercises.",
-        "The source is an older CentOS/Linux module. Do not silently replace its commands with modern alternatives.",
-        "Difficulty labels are editorial estimates, not labels provided by the source module."
-      ],
-      "remainingQualityChecks": [
-        "Run a final answer-normalization test against acceptedAnswers.",
-        "Check for near-duplicate prompts and adjust the balance of question topics.",
-        "Validate every accepted alternative before adding it; keep one canonical answer wherever possible."
+      "notes": [
+        "Perintah lawas dipertahankan sesuai modul 2014; jangan diganti dengan alternatif Linux modern.",
+        "Contoh permission yang diberikan pengguna dipertahankan sebagai soal latihan dan penjelasan hitung ditambahkan."
       ]
     }
   },
   "questions": [
     {
-      "id": "SO-002-001",
+      "id": "SO-003-U001",
+      "practical": 3,
+      "topic": "Identitas User",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Dari atribut user uid=1002(rahmat) gid=1005(rahmat) groups=1005(rahmat), 1012(sepeda), selain group utama, user tergabung dalam group apa?",
+      "acceptedAnswers": [
+        "sepeda"
+      ],
+      "explanation": "Group tambahan terlihat pada bagian groups setelah group utama.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 3,
+        "printedPage": 10
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-003-U002",
+      "practical": 3,
+      "topic": "Informasi User",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Untuk menampilkan atribut UID, GID, dan groups seperti pada contoh, gunakan perintah apa?",
+      "acceptedAnswers": [
+        "id"
+      ],
+      "explanation": "Perintah id menampilkan UID, GID, dan daftar group.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 3,
+        "printedPage": 10
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-003-U003",
+      "practical": 3,
+      "topic": "Informasi User",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Melihat identitas user aulia dengan perintah.",
+      "acceptedAnswers": [
+        "id aulia"
+      ],
+      "explanation": "id diikuti nama user menampilkan identitas user tersebut.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 3,
+        "printedPage": 10
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-003-U004",
+      "practical": 3,
+      "topic": "Informasi User",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Untuk melihat group ID dari user yang sedang digunakan, gunakan perintah.",
+      "acceptedAnswers": [
+        "id"
+      ],
+      "explanation": "id menampilkan identitas user termasuk GID.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 3,
+        "printedPage": 10
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-003-U005",
+      "practical": 3,
+      "topic": "Informasi Sistem",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Melihat nama komputer atau nama mesin dengan perintah.",
+      "acceptedAnswers": [
+        "hostname"
+      ],
+      "explanation": "hostname menampilkan nama host.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 3,
+        "printedPage": 11
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-003-U006",
+      "practical": 3,
+      "topic": "Informasi User",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Melihat user yang sedang login ke sistem dengan perintah.",
+      "acceptedAnswers": [
+        "who"
+      ],
+      "explanation": "who menampilkan user yang sedang login.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 3,
+        "printedPage": 11
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-003-U007",
+      "practical": 3,
+      "topic": "Kalender",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Lihatlah kalender bulan Mei tahun 2023.",
+      "acceptedAnswers": [
+        "cal 5 2023"
+      ],
+      "explanation": "Format cal adalah cal bulan tahun.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 3,
+        "printedPage": 11
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-003-U008",
+      "practical": 3,
+      "topic": "Manipulasi File",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Lihat isi direktori aku.",
+      "acceptedAnswers": [
+        "ls aku"
+      ],
+      "explanation": "ls diikuti nama direktori menampilkan isinya.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 3,
+        "printedPage": 13
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-003-U009",
+      "practical": 3,
+      "topic": "Manipulasi File",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Lihat isi direktori aku beserta atribut aksesnya.",
+      "acceptedAnswers": [
+        "ls -l aku"
+      ],
+      "explanation": "Opsi -l menampilkan long listing termasuk permission.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 3,
+        "printedPage": 13
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-003-U010",
+      "practical": 3,
+      "topic": "Manipulasi File",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Pindahkan file 1 dari direktori kita ke direktori kami.",
+      "acceptedAnswers": [
+        "mv kita/1 kami/"
+      ],
+      "explanation": "mv memakai format sumber kemudian tujuan.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 3,
+        "printedPage": 15
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-003-U011",
+      "practical": 3,
+      "topic": "Manipulasi File",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Hapus file 1 yang berada pada direktori kami.",
+      "acceptedAnswers": [
+        "rm kami/1"
+      ],
+      "explanation": "rm diikuti path file menghapus file tersebut.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 3,
+        "printedPage": 15
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-003-U012",
+      "practical": 3,
+      "topic": "Manipulasi File",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Gandakan file 1, 2, 3, dan 4 ke direktori aku secara interaktif.",
+      "acceptedAnswers": [
+        "cp -i 1 2 3 4 aku/"
+      ],
+      "explanation": "Opsi -i meminta konfirmasi saat file tujuan sudah ada.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 3,
+        "printedPage": 14
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-003-U013",
+      "practical": 3,
+      "topic": "Manipulasi File",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Buatlah file data.txt yang isinya sama dengan file mobil.txt.",
+      "acceptedAnswers": [
+        "cp mobil.txt data.txt"
+      ],
+      "explanation": "cp menyalin file sumber ke file tujuan.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 3,
+        "printedPage": 14
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-003-U014",
+      "practical": 3,
+      "topic": "Manipulasi File",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Hapuslah direktori kosong kita.",
+      "acceptedAnswers": [
+        "rmdir kita"
+      ],
+      "explanation": "rmdir digunakan untuk menghapus direktori kosong.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 3,
+        "printedPage": 15
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-006-U015",
+      "practical": 6,
+      "topic": "Word Count",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Hitung jumlah karakter pada file laporan.txt.",
+      "acceptedAnswers": [
+        "wc -m laporan.txt"
+      ],
+      "explanation": "Opsi -m menghitung jumlah karakter.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 6,
+        "printedPage": 52
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-006-U016",
+      "practical": 6,
+      "topic": "Word Count",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Hitung jumlah baris pada file laporan.txt.",
+      "acceptedAnswers": [
+        "wc -l laporan.txt"
+      ],
+      "explanation": "Opsi -l menghitung jumlah baris.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 6,
+        "printedPage": 52
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-006-U017",
+      "practical": 6,
+      "topic": "Word Count",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Simpan hasil perhitungan jumlah karakter file satu.txt ke file carsatu.txt.",
+      "acceptedAnswers": [
+        "wc -m satu.txt > carsatu.txt"
+      ],
+      "explanation": "wc -m menghitung karakter dan > mengarahkan hasil ke file.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 6,
+        "printedPage": 52
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-004-U018",
+      "practical": 4,
+      "topic": "Redirection",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Jalankan who dan whoami secara berurutan, lalu simpan output keduanya ke siapa.txt.",
+      "acceptedAnswers": [
+        "(who; whoami) > siapa.txt"
+      ],
+      "explanation": "Tanda kurung mengelompokkan perintah dan > mengarahkan output.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 4,
+        "printedPage": 18
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-004-U019",
+      "practical": 4,
+      "topic": "Redirection",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Sisipkan isi /etc/group ke bagian akhir file 1.",
+      "acceptedAnswers": [
+        "cat /etc/group >> 1"
+      ],
+      "explanation": ">> menambahkan output ke akhir file tanpa menimpa isi sebelumnya.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 4,
+        "printedPage": 18
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-004-U020",
+      "practical": 4,
+      "topic": "Redirection",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Isi file kami/1 dengan isi file /etc/passwd.",
+      "acceptedAnswers": [
+        "cat /etc/passwd > kami/1"
+      ],
+      "explanation": "> mengarahkan isi file sumber ke tujuan dan menimpa isi sebelumnya.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 4,
+        "printedPage": 18
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-004-U021",
+      "practical": 4,
+      "topic": "Editor vi",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Keluar dari vi sambil menyimpan perubahan setelah menekan Esc.",
+      "acceptedAnswers": [
+        ":wq"
+      ],
+      "explanation": ":wq menyimpan perubahan lalu keluar dari vi.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 4,
+        "printedPage": 21
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-004-U022",
+      "practical": 4,
+      "topic": "Editor vi",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Keluar dari vi tanpa menyimpan perubahan setelah menekan Esc.",
+      "acceptedAnswers": [
+        ":q!"
+      ],
+      "explanation": ":q! keluar tanpa menyimpan perubahan.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 4,
+        "printedPage": 21
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-004-U023",
+      "practical": 4,
+      "topic": "Editor vi",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Cari kata Cipa pada editor vi.",
+      "acceptedAnswers": [
+        "/Cipa"
+      ],
+      "explanation": "Slash diikuti string mencari ke arah depan.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 4,
+        "printedPage": 21
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-006-U024",
+      "practical": 6,
+      "topic": "Sort",
+      "type": "command",
+      "difficulty": "easy",
+      "question": "Urutkan isi file data.txt secara terbalik.",
+      "acceptedAnswers": [
+        "sort -r data.txt"
+      ],
+      "explanation": "Opsi -r membalik urutan hasil sort.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 6,
+        "printedPage": 50
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-005-U025",
+      "practical": 5,
+      "topic": "Permission",
+      "type": "permission",
+      "difficulty": "medium",
+      "question": "Pada Linux, nilai hak akses dari simbol r adalah.",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "explanation": "r (read) bernilai 4. Cara menghitung: r=4, w=2, x=1, dan -=0. Pisahkan tiga kelompok user, group, other; jumlahkan nilai tiap kelompok untuk memperoleh tiga digit permission.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 5,
+        "printedPage": 37
+      },
+      "origin": "contoh_pengguna",
+      "feedbackRule": "permission_calculation"
+    },
+    {
+      "id": "SO-005-U026",
+      "practical": 5,
+      "topic": "Permission",
+      "type": "permission",
+      "difficulty": "medium",
+      "question": "Pada Linux, simbol hak akses yang memiliki nilai 2 adalah.",
+      "acceptedAnswers": [
+        "-w-"
+      ],
+      "explanation": "2 berarti write saja; pada tiga posisi permission ditulis -w-. Cara menghitung: r=4, w=2, x=1, dan -=0. Pisahkan tiga kelompok user, group, other; jumlahkan nilai tiap kelompok untuk memperoleh tiga digit permission.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 5,
+        "printedPage": 37
+      },
+      "origin": "contoh_pengguna",
+      "feedbackRule": "permission_calculation"
+    },
+    {
+      "id": "SO-005-U027",
+      "practical": 5,
+      "topic": "Permission",
+      "type": "permission",
+      "difficulty": "medium",
+      "question": "File /laporan memiliki atribut drwxr--r-x. Berapakah nilai hak aksesnya?",
+      "acceptedAnswers": [
+        "745"
+      ],
+      "explanation": "Pisahkan rwx | r-- | r-x. Nilainya 7 | 4 | 5, sehingga 745. Cara menghitung: r=4, w=2, x=1, dan -=0. Pisahkan tiga kelompok user, group, other; jumlahkan nilai tiap kelompok untuk memperoleh tiga digit permission.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 5,
+        "printedPage": 37
+      },
+      "origin": "contoh_pengguna",
+      "feedbackRule": "permission_calculation"
+    },
+    {
+      "id": "SO-005-U028",
+      "practical": 5,
+      "topic": "Permission",
+      "type": "permission",
+      "difficulty": "medium",
+      "question": "Nilai hak akses 641 digambarkan dengan simbol apa?",
+      "acceptedAnswers": [
+        "rw-r----x"
+      ],
+      "explanation": "6=rw-, 4=r--, 1=--x; hasil rw-r----x. Cara menghitung: r=4, w=2, x=1, dan -=0. Pisahkan tiga kelompok user, group, other; jumlahkan nilai tiap kelompok untuk memperoleh tiga digit permission.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 5,
+        "printedPage": 37
+      },
+      "origin": "contoh_pengguna",
+      "feedbackRule": "permission_calculation"
+    },
+    {
+      "id": "SO-005-U029",
+      "practical": 5,
+      "topic": "Permission",
+      "type": "permission",
+      "difficulty": "medium",
+      "question": "File f3 memiliki permission -rw-r--r--. Setelah chmod u+x,g-r,o=w f3, bagaimana simbol permission-nya?",
+      "acceptedAnswers": [
+        "-rwx----w-"
+      ],
+      "explanation": "Awalnya user rw-, group r--, other r--. u+x menjadikan user rwx; g-r menghapus read group sehingga ---; o=w menjadikan other -w-. Hasilnya -rwx----w-. Cara menghitung permission numerik: r=4, w=2, x=1, dan -=0. Pisahkan tiga kelompok user, group, other; jumlahkan nilai tiap kelompok.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 5,
+        "printedPage": 38
+      },
+      "origin": "contoh_pengguna",
+      "feedbackRule": "permission_calculation"
+    },
+    {
+      "id": "SO-005-U030",
+      "practical": 5,
+      "topic": "Permission",
+      "type": "permission",
+      "difficulty": "medium",
+      "question": "Agar permission default direktori baru menjadi drwxr--r--, perintah umask yang digunakan adalah.",
+      "acceptedAnswers": [
+        "umask 033"
+      ],
+      "explanation": "Permission dasar direktori 777 dikurangi umask 033 menghasilkan 744. Cara menghitung: r=4, w=2, x=1, dan -=0. Pisahkan tiga kelompok user, group, other; jumlahkan nilai tiap kelompok untuk memperoleh tiga digit permission.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 5,
+        "printedPage": 39
+      },
+      "origin": "contoh_pengguna",
+      "feedbackRule": "permission_calculation"
+    },
+    {
+      "id": "SO-005-U031",
+      "practical": 5,
+      "topic": "Permission",
+      "type": "permission",
+      "difficulty": "medium",
+      "question": "File /laporan memiliki atribut drwxr--r-x. File tersebut bertipe apa?",
+      "acceptedAnswers": [
+        "direktori"
+      ],
+      "explanation": "Karakter pertama d menunjukkan tipe direktori. Cara menghitung: r=4, w=2, x=1, dan -=0. Pisahkan tiga kelompok user, group, other; jumlahkan nilai tiap kelompok untuk memperoleh tiga digit permission.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 5,
+        "printedPage": 37
+      },
+      "origin": "contoh_pengguna",
+      "feedbackRule": "permission_calculation"
+    },
+    {
+      "id": "SO-005-U032",
+      "practical": 5,
+      "topic": "User & Group",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Buatlah group sepeda.",
+      "acceptedAnswers": [
+        "groupadd sepeda"
+      ],
+      "explanation": "groupadd membuat group baru.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 5,
+        "printedPage": 40
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-005-U033",
+      "practical": 5,
+      "topic": "User & Group",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Hapuslah group sepeda.",
+      "acceptedAnswers": [
+        "groupdel sepeda"
+      ],
+      "explanation": "groupdel menghapus group.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 5,
+        "printedPage": 40
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-005-U034",
+      "practical": 5,
+      "topic": "User & Group",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Tambahkan user aulia ke dalam group 1si.",
+      "acceptedAnswers": [
+        "usermod -G 1si aulia"
+      ],
+      "explanation": "usermod -G mengatur supplementary group user.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 5,
+        "printedPage": 40
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-005-U035",
+      "practical": 5,
+      "topic": "Kepemilikan File",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "User aulia ingin mengubah pemilik satu.txt menjadi user shifa. Setelah login sebagai root, jalankan perintah.",
+      "acceptedAnswers": [
+        "chown shifa satu.txt"
+      ],
+      "explanation": "chown mengubah pemilik file.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 5,
+        "printedPage": 41
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-005-U036",
+      "practical": 5,
+      "topic": "Kepemilikan File",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Lihat nama pemilik dan group file melalui daftar atribut lengkap pada direktori laporan.",
+      "acceptedAnswers": [
+        "ls -l laporan"
+      ],
+      "explanation": "Long listing menampilkan owner dan group.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 5,
+        "printedPage": 37
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-006-U037",
+      "practical": 6,
+      "topic": "Redirection",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Jalankan who dan whoami secara berurutan dan simpan output ke siapa.txt.",
+      "acceptedAnswers": [
+        "(who; whoami) > siapa.txt"
+      ],
+      "explanation": "Output kedua perintah diarahkan ke file siapa.txt.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 6,
+        "printedPage": 48
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-006-U038",
+      "practical": 6,
+      "topic": "Redirection",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Buat file selesai.txt yang berisi teks selesai menggunakan echo.",
+      "acceptedAnswers": [
+        "echo selesai > selesai.txt"
+      ],
+      "explanation": "Tanda > menyimpan output echo ke file.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 6,
+        "printedPage": 48
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-006-U039",
+      "practical": 6,
+      "topic": "Filter",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Tampilkan lima baris pertama dari file /etc/passwd.",
+      "acceptedAnswers": [
+        "head -5 /etc/passwd"
+      ],
+      "explanation": "head -5 menampilkan lima baris pertama.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 6,
+        "printedPage": 49
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
+      "id": "SO-006-U040",
+      "practical": 6,
+      "topic": "Filter",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Tampilkan delapan karakter pertama setiap baris output who.",
+      "acceptedAnswers": [
+        "who | cut -c1-8"
+      ],
+      "explanation": "cut -c1-8 mengambil karakter 1 sampai 8.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 6,
+        "printedPage": 50
+      },
+      "origin": "contoh_pengguna"
+    },
+    {
       "practical": 2,
       "topic": "Instalasi CentOS",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan perintah untuk membuat user baru bernama rani.",
       "acceptedAnswers": [
         "adduser rani"
       ],
@@ -66,15 +790,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 2,
         "printedPage": 7
-      }
+      },
+      "id": "SO-002-V041",
+      "question": "Membuat user baru bernama rani.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-002-002",
       "practical": 2,
       "topic": "Instalasi CentOS",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan perintah untuk membuat atau mengganti password user rani.",
       "acceptedAnswers": [
         "passwd rani"
       ],
@@ -83,49 +808,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 2,
         "printedPage": 7
-      }
+      },
+      "id": "SO-002-V042",
+      "question": "Membuat atau mengganti password user rani.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-003-001",
-      "practical": 3,
-      "topic": "Identitas User",
-      "type": "command",
-      "difficulty": "easy",
-      "question": "Tuliskan perintah untuk menampilkan UID dan GID user yang sedang login.",
-      "acceptedAnswers": [
-        "id"
-      ],
-      "explanation": "Perintah id menampilkan identitas user termasuk user ID dan group ID.",
-      "reference": {
-        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
-        "practical": 3,
-        "printedPage": 10
-      }
-    },
-    {
-      "id": "SO-003-002",
       "practical": 3,
       "topic": "Informasi Sistem",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan perintah untuk menampilkan nama host komputer.",
-      "acceptedAnswers": [
-        "hostname"
-      ],
-      "explanation": "Perintah hostname menampilkan nama mesin/host.",
-      "reference": {
-        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
-        "practical": 3,
-        "printedPage": 11
-      }
-    },
-    {
-      "id": "SO-003-003",
-      "practical": 3,
-      "topic": "Informasi Sistem",
-      "type": "command",
-      "difficulty": "easy",
-      "question": "Tuliskan perintah untuk menampilkan informasi kernel Linux secara lengkap.",
       "acceptedAnswers": [
         "uname -a"
       ],
@@ -134,15 +826,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 3,
         "printedPage": 11
-      }
+      },
+      "id": "SO-003-V043",
+      "question": "Menampilkan informasi kernel Linux secara lengkap.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-003-004",
       "practical": 3,
       "topic": "Informasi User",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan perintah untuk menampilkan nama user yang sedang digunakan.",
       "acceptedAnswers": [
         "whoami"
       ],
@@ -151,32 +844,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 3,
         "printedPage": 11
-      }
+      },
+      "id": "SO-003-V044",
+      "question": "Menampilkan nama user yang sedang digunakan.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-003-005",
-      "practical": 3,
-      "topic": "Informasi User",
-      "type": "command",
-      "difficulty": "easy",
-      "question": "Tuliskan perintah untuk melihat user yang sedang aktif pada sistem.",
-      "acceptedAnswers": [
-        "who"
-      ],
-      "explanation": "who menampilkan daftar user yang sedang login.",
-      "reference": {
-        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
-        "practical": 3,
-        "printedPage": 11
-      }
-    },
-    {
-      "id": "SO-003-006",
       "practical": 3,
       "topic": "Tanggal dan Kalender",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan perintah untuk menampilkan tanggal dan waktu sistem saat ini.",
       "acceptedAnswers": [
         "date"
       ],
@@ -185,15 +862,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 3,
         "printedPage": 11
-      }
+      },
+      "id": "SO-003-V045",
+      "question": "Menampilkan tanggal dan waktu sistem saat ini.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-003-007",
       "practical": 3,
       "topic": "Tanggal dan Kalender",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan perintah untuk menampilkan kalender satu tahun penuh.",
       "acceptedAnswers": [
         "cal -y"
       ],
@@ -202,15 +880,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 3,
         "printedPage": 11
-      }
+      },
+      "id": "SO-003-V046",
+      "question": "Menampilkan kalender satu tahun penuh.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-003-008",
       "practical": 3,
       "topic": "Manual",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan perintah untuk membuka manual dari command cal.",
       "acceptedAnswers": [
         "man cal"
       ],
@@ -219,15 +898,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 3,
         "printedPage": 16
-      }
+      },
+      "id": "SO-003-V047",
+      "question": "Membuka manual dari command cal.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-003-009",
       "practical": 3,
       "topic": "Manual",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan perintah untuk mencari manual yang berkaitan dengan kata kunci file.",
       "acceptedAnswers": [
         "man -k file"
       ],
@@ -236,15 +916,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 3,
         "printedPage": 12
-      }
+      },
+      "id": "SO-003-V048",
+      "question": "Mencari manual yang berkaitan dengan kata kunci file.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-003-010",
       "practical": 3,
       "topic": "Manual",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan perintah untuk membuka manual passwd pada bab file formats (bab 5).",
       "acceptedAnswers": [
         "man 5 passwd"
       ],
@@ -253,15 +934,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 3,
         "printedPage": 12
-      }
+      },
+      "id": "SO-003-V049",
+      "question": "Membuka manual passwd pada bab file formats (bab 5).",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-003-011",
       "practical": 3,
       "topic": "Manipulasi File",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tampilkan seluruh file termasuk hidden file pada direktori /etc.",
       "acceptedAnswers": [
         "ls -a /etc"
       ],
@@ -270,15 +952,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 3,
         "printedPage": 16
-      }
+      },
+      "id": "SO-003-V050",
+      "question": "Tampilkan seluruh file termasuk hidden file pada direktori /etc.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-003-012",
       "practical": 3,
       "topic": "Manipulasi File",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tampilkan daftar file secara lengkap pada direktori /etc.",
       "acceptedAnswers": [
         "ls -l /etc"
       ],
@@ -287,15 +970,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 3,
         "printedPage": 16
-      }
+      },
+      "id": "SO-003-V051",
+      "question": "Tampilkan daftar file secara lengkap pada direktori /etc.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-003-013",
       "practical": 3,
       "topic": "Manipulasi File",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menyalin /etc/group menjadi file bernama tes1.",
       "acceptedAnswers": [
         "cp /etc/group tes1"
       ],
@@ -304,15 +988,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 3,
         "printedPage": 14
-      }
+      },
+      "id": "SO-003-V052",
+      "question": "Menyalin /etc/group menjadi file bernama tes1.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-003-014",
       "practical": 3,
       "topic": "Manipulasi File",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menampilkan isi file tes1 per satu layar penuh.",
       "acceptedAnswers": [
         "more tes1"
       ],
@@ -321,15 +1006,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 3,
         "printedPage": 16
-      }
+      },
+      "id": "SO-003-V053",
+      "question": "Menampilkan isi file tes1 per satu layar penuh.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-003-015",
       "practical": 3,
       "topic": "Manipulasi File",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk memindahkan file tes1 dan tes2 ke direktori home.",
       "acceptedAnswers": [
         "mv tes1 tes2 ~"
       ],
@@ -338,15 +1024,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 3,
         "printedPage": 16
-      }
+      },
+      "id": "SO-003-V054",
+      "question": "Memindahkan file tes1 dan tes2 ke direktori home.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-003-016",
       "practical": 3,
       "topic": "Manipulasi File",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menghapus tes1 dan tes2 dengan konfirmasi.",
       "acceptedAnswers": [
         "rm -i tes1 tes2"
       ],
@@ -355,15 +1042,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 3,
         "printedPage": 16
-      }
+      },
+      "id": "SO-003-V055",
+      "question": "Menghapus tes1 dan tes2 dengan konfirmasi.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-003-017",
       "practical": 3,
       "topic": "Pencarian Teks",
       "type": "command",
       "difficulty": "medium",
-      "question": "Cari baris yang mengandung kata root pada file /etc/passwd.",
       "acceptedAnswers": [
         "grep root /etc/passwd"
       ],
@@ -372,15 +1060,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 3,
         "printedPage": 15
-      }
+      },
+      "id": "SO-003-V056",
+      "question": "Cari baris yang mengandung kata root pada file /etc/passwd.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-004-001",
       "practical": 4,
       "topic": "Pipeline",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menampilkan daftar panjang isi /etc per halaman.",
       "acceptedAnswers": [
         "ls -l /etc | more"
       ],
@@ -389,15 +1078,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 4,
         "printedPage": 22
-      }
+      },
+      "id": "SO-004-V057",
+      "question": "Menampilkan daftar panjang isi /etc per halaman.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-004-002",
       "practical": 4,
       "topic": "Pipeline",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengurutkan daftar panjang isi /etc lalu menampilkannya per halaman.",
       "acceptedAnswers": [
         "ls -l /etc | sort | more"
       ],
@@ -406,15 +1096,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 4,
         "printedPage": 22
-      }
+      },
+      "id": "SO-004-V058",
+      "question": "Mengurutkan daftar panjang isi /etc lalu menampilkannya per halaman.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-004-003",
       "practical": 4,
       "topic": "Wildcard",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan pola wildcard untuk memilih nama file yang diawali huruf c dan diikuti karakter apa pun.",
       "acceptedAnswers": [
         "c*"
       ],
@@ -423,15 +1114,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 4,
         "printedPage": 22
-      }
+      },
+      "id": "SO-004-V059",
+      "question": "Memilih nama file yang diawali huruf c dan diikuti karakter apa pun.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-004-004",
       "practical": 4,
       "topic": "Wildcard",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan pola untuk memilih file cth yang diikuti tepat satu karakter.",
       "acceptedAnswers": [
         "cth?"
       ],
@@ -440,15 +1132,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 4,
         "printedPage": 23
-      }
+      },
+      "id": "SO-004-V060",
+      "question": "Memilih file cth yang diikuti tepat satu karakter.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-004-005",
       "practical": 4,
       "topic": "Redirection",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menyimpan output ls ke file daftar.txt.",
       "acceptedAnswers": [
         "ls > daftar.txt"
       ],
@@ -457,15 +1150,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 4,
         "printedPage": 18
-      }
+      },
+      "id": "SO-004-V061",
+      "question": "Menyimpan output ls ke file daftar.txt.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-004-006",
       "practical": 4,
       "topic": "Redirection",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menambahkan output ls ke akhir file daftar.txt tanpa menimpa isinya.",
       "acceptedAnswers": [
         "ls >> daftar.txt"
       ],
@@ -474,15 +1168,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 4,
         "printedPage": 18
-      }
+      },
+      "id": "SO-004-V062",
+      "question": "Menambahkan output ls ke akhir file daftar.txt tanpa menimpa isinya.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-004-007",
       "practical": 4,
       "topic": "Editor vi",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk membuka atau membuat file latihan menggunakan editor vi.",
       "acceptedAnswers": [
         "vi latihan"
       ],
@@ -491,49 +1186,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 4,
         "printedPage": 25
-      }
+      },
+      "id": "SO-004-V063",
+      "question": "Membuka atau membuat file latihan menggunakan editor vi.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-004-008",
-      "practical": 4,
-      "topic": "Editor vi",
-      "type": "command",
-      "difficulty": "easy",
-      "question": "Dalam vi, tuliskan perintah untuk menyimpan file dan keluar dari editor.",
-      "acceptedAnswers": [
-        ":wq"
-      ],
-      "explanation": ":wq menyimpan perubahan dan keluar dari vi.",
-      "reference": {
-        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
-        "practical": 4,
-        "printedPage": 21
-      }
-    },
-    {
-      "id": "SO-004-009",
-      "practical": 4,
-      "topic": "Editor vi",
-      "type": "command",
-      "difficulty": "easy",
-      "question": "Dalam vi, tuliskan perintah untuk keluar tanpa menyimpan perubahan.",
-      "acceptedAnswers": [
-        ":q!"
-      ],
-      "explanation": ":q! keluar dari vi tanpa menyimpan.",
-      "reference": {
-        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
-        "practical": 4,
-        "printedPage": 21
-      }
-    },
-    {
-      "id": "SO-004-010",
       "practical": 4,
       "topic": "Editor vi",
       "type": "command",
       "difficulty": "medium",
-      "question": "Dalam vi, tuliskan perintah untuk menampilkan nomor baris.",
       "acceptedAnswers": [
         ":se nu"
       ],
@@ -542,15 +1204,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 4,
         "printedPage": 21
-      }
+      },
+      "id": "SO-004-V064",
+      "question": "Dalam vi, tuliskan perintah untuk menampilkan nomor baris.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-004-011",
       "practical": 4,
       "topic": "Editor vi",
       "type": "command",
       "difficulty": "medium",
-      "question": "Dalam vi, tuliskan perintah untuk mencari kata linux ke arah depan.",
       "acceptedAnswers": [
         "/linux"
       ],
@@ -559,66 +1222,73 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 4,
         "printedPage": 21
-      }
+      },
+      "id": "SO-004-V065",
+      "question": "Dalam vi, tuliskan perintah untuk mencari kata linux ke arah depan.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-005-001",
       "practical": 5,
       "topic": "Permission",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menambahkan izin execute kepada owner file script.sh.",
       "acceptedAnswers": [
         "chmod u+x script.sh"
       ],
-      "explanation": "Simbol u menunjuk owner dan +x menambahkan izin execute.",
+      "explanation": "Simbol u menunjuk owner dan +x menambahkan izin execute. Cara menghitung: r=4, w=2, x=1, dan -=0. Pisahkan tiga kelompok user, group, other; jumlahkan nilai tiap kelompok untuk memperoleh tiga digit permission.",
       "reference": {
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 5,
         "printedPage": 40
-      }
+      },
+      "id": "SO-005-V066",
+      "question": "Menambahkan izin execute kepada owner file script.sh.",
+      "origin": "bank_lama_direvisi",
+      "feedbackRule": "permission_calculation"
     },
     {
-      "id": "SO-005-002",
       "practical": 5,
       "topic": "Permission",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengatur permission file data menjadi 751.",
       "acceptedAnswers": [
         "chmod 751 data"
       ],
-      "explanation": "chmod dapat menggunakan representasi numerik permission.",
+      "explanation": "chmod dapat menggunakan representasi numerik permission. Cara menghitung: r=4, w=2, x=1, dan -=0. Pisahkan tiga kelompok user, group, other; jumlahkan nilai tiap kelompok untuk memperoleh tiga digit permission.",
       "reference": {
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 5,
         "printedPage": 40
-      }
+      },
+      "id": "SO-005-V067",
+      "question": "Mengatur permission file data menjadi 751.",
+      "origin": "bank_lama_direvisi",
+      "feedbackRule": "permission_calculation"
     },
     {
-      "id": "SO-005-003",
       "practical": 5,
       "topic": "Permission",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengatur permission file laporan agar owner dapat read dan write, group read, others tidak memiliki izin.",
       "acceptedAnswers": [
         "chmod 640 laporan"
       ],
-      "explanation": "Nilai 6=r+w, 4=r, dan 0=tanpa izin.",
+      "explanation": "Nilai 6=r+w, 4=r, dan 0=tanpa izin. Cara menghitung: r=4, w=2, x=1, dan -=0. Pisahkan tiga kelompok user, group, other; jumlahkan nilai tiap kelompok untuk memperoleh tiga digit permission.",
       "reference": {
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 5,
         "printedPage": 40
-      }
+      },
+      "id": "SO-005-V068",
+      "question": "Mengatur permission file laporan agar owner dapat read dan write, group read, others tidak memiliki izin.",
+      "origin": "bank_lama_direvisi",
+      "feedbackRule": "permission_calculation"
     },
     {
-      "id": "SO-005-004",
       "practical": 5,
       "topic": "Ownership",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengubah owner dan group file f1 menjadi studentX dan student.",
       "acceptedAnswers": [
         "chown studentX:student f1"
       ],
@@ -627,15 +1297,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 5,
         "printedPage": 41
-      }
+      },
+      "id": "SO-005-V069",
+      "question": "Mengubah owner dan group file f1 menjadi studentX dan student.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-005-005",
       "practical": 5,
       "topic": "Group",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengubah group file f1 menjadi root.",
       "acceptedAnswers": [
         "chgrp root f1"
       ],
@@ -644,15 +1315,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 5,
         "printedPage": 41
-      }
+      },
+      "id": "SO-005-V070",
+      "question": "Mengubah group file f1 menjadi root.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-005-006",
       "practical": 5,
       "topic": "Umask",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk melihat nilai umask saat ini.",
       "acceptedAnswers": [
         "umask"
       ],
@@ -661,15 +1333,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 5,
         "printedPage": 42
-      }
+      },
+      "id": "SO-005-V071",
+      "question": "Melihat nilai umask saat ini.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-005-007",
       "practical": 5,
       "topic": "Umask",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengatur umask menjadi 027.",
       "acceptedAnswers": [
         "umask 027"
       ],
@@ -678,15 +1351,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 5,
         "printedPage": 42
-      }
+      },
+      "id": "SO-005-V072",
+      "question": "Mengatur umask menjadi 027.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-005-008",
       "practical": 5,
       "topic": "Link",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk membuat symbolic link bernama pintasan yang menunjuk ke /home/studentX/data.",
       "acceptedAnswers": [
         "ln -s /home/studentX/data pintasan"
       ],
@@ -695,15 +1369,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 5,
         "printedPage": 42
-      }
+      },
+      "id": "SO-005-V073",
+      "question": "Membuat symbolic link bernama pintasan yang menunjuk ke /home/studentX/data.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-006-001",
       "practical": 6,
       "topic": "Redirection I/O",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk mengarahkan standard error ke file error.txt saat menjalankan mkdir folder.",
       "acceptedAnswers": [
         "mkdir folder 2> error.txt"
       ],
@@ -712,15 +1387,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 6,
         "printedPage": 49
-      }
+      },
+      "id": "SO-006-V074",
+      "question": "Mengarahkan standard error ke file error.txt saat menjalankan mkdir folder.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-006-002",
       "practical": 6,
       "topic": "Redirection I/O",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menambahkan teks 'selesai' ke akhir file log.txt menggunakan echo.",
       "acceptedAnswers": [
         "echo selesai >> log.txt"
       ],
@@ -729,15 +1405,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 6,
         "printedPage": 49
-      }
+      },
+      "id": "SO-006-V075",
+      "question": "Menambahkan teks 'selesai' ke akhir file log.txt menggunakan echo.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-006-003",
       "practical": 6,
       "topic": "Redirection I/O",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk membaca input dari file data.txt menggunakan cat melalui standard input.",
       "acceptedAnswers": [
         "cat < data.txt"
       ],
@@ -746,15 +1423,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 6,
         "printedPage": 49
-      }
+      },
+      "id": "SO-006-V076",
+      "question": "Membaca input dari file data.txt menggunakan cat melalui standard input.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-006-004",
       "practical": 6,
       "topic": "Pipeline dan Filter",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk mengurutkan daftar user yang sedang login.",
       "acceptedAnswers": [
         "who | sort"
       ],
@@ -763,15 +1441,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 6,
         "printedPage": 50
-      }
+      },
+      "id": "SO-006-V077",
+      "question": "Mengurutkan daftar user yang sedang login.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-006-005",
       "practical": 6,
       "topic": "Pipeline dan Filter",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menghitung jumlah entri pada direktori /etc.",
       "acceptedAnswers": [
         "ls /etc | wc -l"
       ],
@@ -780,32 +1459,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 6,
         "printedPage": 50
-      }
+      },
+      "id": "SO-006-V078",
+      "question": "Menghitung jumlah entri pada direktori /etc.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-006-006",
       "practical": 6,
       "topic": "Pipeline dan Filter",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengambil delapan karakter pertama setiap baris output who.",
-      "acceptedAnswers": [
-        "who | cut -c1-8"
-      ],
-      "explanation": "Opsi -c memilih rentang posisi karakter.",
-      "reference": {
-        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
-        "practical": 6,
-        "printedPage": 50
-      }
-    },
-    {
-      "id": "SO-006-007",
-      "practical": 6,
-      "topic": "Pipeline dan Filter",
-      "type": "command",
-      "difficulty": "medium",
-      "question": "Tuliskan command untuk mengurutkan isi gabungan kelas1.txt dan kelas2.txt.",
       "acceptedAnswers": [
         "cat kelas1.txt kelas2.txt | sort"
       ],
@@ -814,15 +1477,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 6,
         "printedPage": 50
-      }
+      },
+      "id": "SO-006-V079",
+      "question": "Mengurutkan isi gabungan kelas1.txt dan kelas2.txt.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-007-001",
       "practical": 7,
       "topic": "History",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menampilkan daftar perintah yang pernah dijalankan.",
       "acceptedAnswers": [
         "history"
       ],
@@ -831,15 +1495,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 7,
         "printedPage": 57
-      }
+      },
+      "id": "SO-007-V080",
+      "question": "Menampilkan daftar perintah yang pernah dijalankan.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-007-002",
       "practical": 7,
       "topic": "History",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengulang instruksi terakhir.",
       "acceptedAnswers": [
         "!!"
       ],
@@ -848,32 +1513,34 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 7,
         "printedPage": 66
-      }
+      },
+      "id": "SO-007-V081",
+      "question": "Mengulang instruksi terakhir.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-007-003",
       "practical": 7,
       "topic": "History",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command history untuk mengulang instruksi yang memiliki nomor 150.",
       "acceptedAnswers": [
-        "!150"
+        "!!88"
       ],
-      "explanation": "!nomor menjalankan ulang instruksi pada nomor tersebut.",
+      "explanation": "Modul memberi contoh !!88 untuk mengulang instruksi nomor 88.",
       "reference": {
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 7,
-        "printedPage": 66
-      }
+        "printedPage": 55
+      },
+      "id": "SO-007-V082",
+      "question": "Ulangi instruksi nomor 88 pada daftar history.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-007-004",
       "practical": 7,
       "topic": "Shell Script",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan baris shebang untuk menjalankan script menggunakan Bash.",
       "acceptedAnswers": [
         "#!/bin/bash"
       ],
@@ -882,15 +1549,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 7,
         "printedPage": 58
-      }
+      },
+      "id": "SO-007-V083",
+      "question": "Tuliskan baris shebang untuk menjalankan script menggunakan Bash.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-007-005",
       "practical": 7,
       "topic": "Shell Script",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk membuat p1.sh dapat dieksekusi.",
       "acceptedAnswers": [
         "chmod +x p1.sh"
       ],
@@ -899,15 +1567,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 7,
         "printedPage": 58
-      }
+      },
+      "id": "SO-007-V084",
+      "question": "Membuat p1.sh dapat dieksekusi.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-007-006",
       "practical": 7,
       "topic": "Job Control",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk melihat daftar job aktif pada shell.",
       "acceptedAnswers": [
         "jobs"
       ],
@@ -916,15 +1585,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 7,
         "printedPage": 60
-      }
+      },
+      "id": "SO-007-V085",
+      "question": "Melihat daftar job aktif pada shell.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-007-007",
       "practical": 7,
       "topic": "Job Control",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menjalankan p1.sh sebagai proses background.",
       "acceptedAnswers": [
         "./p1.sh &"
       ],
@@ -933,15 +1603,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 7,
         "printedPage": 65
-      }
+      },
+      "id": "SO-007-V086",
+      "question": "Menjalankan p1.sh sebagai proses background.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-007-008",
       "practical": 7,
       "topic": "Alias",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk membuat alias h yang menjalankan history.",
       "acceptedAnswers": [
         "alias h='history'"
       ],
@@ -950,15 +1621,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 7,
         "printedPage": 62
-      }
+      },
+      "id": "SO-007-V087",
+      "question": "Membuat alias h yang menjalankan history.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-008-001",
       "practical": 8,
       "topic": "Process Status",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk melihat status proses milik user yang sedang login.",
       "acceptedAnswers": [
         "ps"
       ],
@@ -967,15 +1639,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 8,
         "printedPage": 70
-      }
+      },
+      "id": "SO-008-V088",
+      "question": "Melihat status proses milik user yang sedang login.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-008-002",
       "practical": 8,
       "topic": "Process Status",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menampilkan status proses seluruh user dengan format opsi yang dicontohkan modul.",
       "acceptedAnswers": [
         "ps -au"
       ],
@@ -984,15 +1657,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 8,
         "printedPage": 70
-      }
+      },
+      "id": "SO-008-V089",
+      "question": "Menampilkan status proses seluruh user dengan format opsi yang dicontohkan modul.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-008-003",
       "practical": 8,
       "topic": "Signal",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengirim SIGTERM (signal 15) ke proses dengan PID 1234.",
       "acceptedAnswers": [
         "kill -15 1234"
       ],
@@ -1001,15 +1675,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 8,
         "printedPage": 71
-      }
+      },
+      "id": "SO-008-V090",
+      "question": "Mengirim SIGTERM (signal 15) ke proses dengan PID 1234.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-008-004",
       "practical": 8,
       "topic": "Signal",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menghentikan proses PID 1234 secara mutlak menggunakan signal 9.",
       "acceptedAnswers": [
         "kill -9 1234"
       ],
@@ -1018,15 +1693,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 8,
         "printedPage": 72
-      }
+      },
+      "id": "SO-008-V091",
+      "question": "Menghentikan proses PID 1234 secara mutlak menggunakan signal 9.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-008-005",
       "practical": 8,
       "topic": "No Hangup",
       "type": "command",
       "difficulty": "hard",
-      "question": "Tuliskan command yang digunakan untuk menjalankan myjob.sh agar tetap berjalan ketika user logout.",
       "acceptedAnswers": [
         "nohup myjob.sh"
       ],
@@ -1035,15 +1711,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 8,
         "printedPage": 74
-      }
+      },
+      "id": "SO-008-V092",
+      "question": "Tuliskan command yang digunakan untuk menjalankan myjob.sh agar tetap berjalan ketika user logout.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-009-001",
       "practical": 9,
       "topic": "Sort",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk mengurutkan file mobil.db secara terbalik.",
       "acceptedAnswers": [
         "sort -r mobil.db"
       ],
@@ -1052,15 +1729,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 9,
         "printedPage": 81
-      }
+      },
+      "id": "SO-009-V093",
+      "question": "Mengurutkan file mobil.db secara terbalik.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-009-002",
       "practical": 9,
       "topic": "Sort",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengurutkan file mobil.db berdasarkan nilai numerik pada field keempat.",
       "acceptedAnswers": [
         "sort -n +3 mobil.db"
       ],
@@ -1069,15 +1747,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 9,
         "printedPage": 82
-      }
+      },
+      "id": "SO-009-V094",
+      "question": "Mengurutkan file mobil.db berdasarkan nilai numerik pada field keempat.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-009-003",
       "practical": 9,
       "topic": "Word Count",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menghitung jumlah baris pada mobil.db.",
       "acceptedAnswers": [
         "wc -l mobil.db"
       ],
@@ -1086,15 +1765,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 9,
         "printedPage": 83
-      }
+      },
+      "id": "SO-009-V095",
+      "question": "Menghitung jumlah baris pada mobil.db.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-009-004",
       "practical": 9,
       "topic": "Translate",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengubah seluruh huruf kecil menjadi huruf besar dari isi mobil.db.",
       "acceptedAnswers": [
         "cat mobil.db | tr '[a-z]' '[A-Z]'"
       ],
@@ -1103,15 +1783,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 9,
         "printedPage": 84
-      }
+      },
+      "id": "SO-009-V096",
+      "question": "Mengubah seluruh huruf kecil menjadi huruf besar dari isi mobil.db.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-009-005",
       "practical": 9,
       "topic": "Cut",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengambil field kedua dari mobil.db dengan delimiter spasi setelah pengulangan spasi dirapatkan.",
       "acceptedAnswers": [
         "cat mobil.db | tr -s ' ' ' ' | cut -d' ' -f2"
       ],
@@ -1120,15 +1801,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 9,
         "printedPage": 85
-      }
+      },
+      "id": "SO-009-V097",
+      "question": "Mengambil field kedua dari mobil.db dengan delimiter spasi setelah pengulangan spasi dirapatkan.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-009-006",
       "practical": 9,
       "topic": "Head dan Tail",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menampilkan tiga baris pertama file mobil.db.",
       "acceptedAnswers": [
         "head -3 mobil.db"
       ],
@@ -1137,15 +1819,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 9,
         "printedPage": 86
-      }
+      },
+      "id": "SO-009-V098",
+      "question": "Menampilkan tiga baris pertama file mobil.db.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-009-007",
       "practical": 9,
       "topic": "Find",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mencari file bernama passwd pada direktori /etc, /lib, dan /usr/bin.",
       "acceptedAnswers": [
         "find /etc /lib /usr/bin -name passwd"
       ],
@@ -1154,15 +1837,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 9,
         "printedPage": 86
-      }
+      },
+      "id": "SO-009-V099",
+      "question": "Mencari file bernama passwd pada direktori /etc, /lib, dan /usr/bin.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-009-008",
       "practical": 9,
       "topic": "Find",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mencari file bertipe named pipe dari root dan membuang pesan error.",
       "acceptedAnswers": [
         "find / -type p 2>/dev/null"
       ],
@@ -1171,15 +1855,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 9,
         "printedPage": 86
-      }
+      },
+      "id": "SO-009-V100",
+      "question": "Mencari file bertipe named pipe dari root dan membuang pesan error.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-009-009",
       "practical": 9,
       "topic": "Find",
       "type": "command",
       "difficulty": "hard",
-      "question": "Tuliskan command untuk menampilkan long listing setiap file bernama x yang ditemukan.",
       "acceptedAnswers": [
         "find -name x -exec ls -l {} \\;"
       ],
@@ -1188,15 +1873,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 9,
         "printedPage": 88
-      }
+      },
+      "id": "SO-009-V101",
+      "question": "Menampilkan long listing setiap file bernama x yang ditemukan.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-010-001",
       "practical": 10,
       "topic": "Variabel Shell",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan assignment untuk memberi nilai poltek pada variabel VPT.",
       "acceptedAnswers": [
         "VPT=poltek"
       ],
@@ -1205,15 +1891,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 10,
         "printedPage": 91
-      }
+      },
+      "id": "SO-010-V102",
+      "question": "Memberi nilai poltek pada variabel VPT.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-010-002",
       "practical": 10,
       "topic": "Variabel Shell",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menampilkan isi variabel VPT.",
       "acceptedAnswers": [
         "echo $VPT"
       ],
@@ -1222,15 +1909,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 10,
         "printedPage": 91
-      }
+      },
+      "id": "SO-010-V103",
+      "question": "Menampilkan isi variabel VPT.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-010-003",
       "practical": 10,
       "topic": "Input dan Parameter",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan instruksi untuk membaca input keyboard ke variabel NAMA.",
       "acceptedAnswers": [
         "read NAMA"
       ],
@@ -1239,15 +1927,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 10,
         "printedPage": 92
-      }
+      },
+      "id": "SO-010-V104",
+      "question": "Tuliskan instruksi untuk membaca input keyboard ke variabel NAMA.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-010-004",
       "practical": 10,
       "topic": "Input dan Parameter",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan variabel khusus untuk menyatakan jumlah parameter yang diterima script.",
       "acceptedAnswers": [
         "$#"
       ],
@@ -1256,15 +1945,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 10,
         "printedPage": 92
-      }
+      },
+      "id": "SO-010-V105",
+      "question": "Tuliskan variabel khusus untuk menyatakan jumlah parameter yang diterima script.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-010-005",
       "practical": 10,
       "topic": "Status Exit",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menampilkan status exit dari instruksi terakhir.",
       "acceptedAnswers": [
         "echo $?"
       ],
@@ -1273,15 +1963,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 10,
         "printedPage": 93
-      }
+      },
+      "id": "SO-010-V106",
+      "question": "Menampilkan status exit dari instruksi terakhir.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-010-006",
       "practical": 10,
       "topic": "Kondisi Test",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan ekspresi test untuk memeriksa apakah file data.txt merupakan file biasa.",
       "acceptedAnswers": [
         "[ -f data.txt ]"
       ],
@@ -1290,15 +1981,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 10,
         "printedPage": 94
-      }
+      },
+      "id": "SO-010-V107",
+      "question": "Memeriksa apakah file data.txt merupakan file biasa.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-010-007",
       "practical": 10,
       "topic": "Kondisi Test",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan ekspresi test untuk memeriksa apakah direktori backup ada.",
       "acceptedAnswers": [
         "[ -d backup ]"
       ],
@@ -1307,15 +1999,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 10,
         "printedPage": 94
-      }
+      },
+      "id": "SO-010-V108",
+      "question": "Memeriksa apakah direktori backup ada.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-010-008",
       "practical": 10,
       "topic": "Kondisi Test",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan ekspresi test untuk memeriksa apakah nilai variabel A sama dengan bilangan 10.",
       "acceptedAnswers": [
         "[ $A -eq 10 ]"
       ],
@@ -1324,15 +2017,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 10,
         "printedPage": 95
-      }
+      },
+      "id": "SO-010-V109",
+      "question": "Memeriksa apakah nilai variabel A sama dengan bilangan 10.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-010-009",
       "practical": 10,
       "topic": "Kondisi Test",
       "type": "command",
       "difficulty": "hard",
-      "question": "Tuliskan ekspresi test untuk memeriksa apakah A lebih besar dari 5 dan lebih kecil atau sama dengan 20.",
       "acceptedAnswers": [
         "[ $A -gt 5 -a $A -le 20 ]"
       ],
@@ -1341,15 +2035,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 10,
         "printedPage": 96
-      }
+      },
+      "id": "SO-010-V110",
+      "question": "Memeriksa apakah A lebih besar dari 5 dan lebih kecil atau sama dengan 20.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-010-010",
       "practical": 10,
       "topic": "Aritmatika",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command expr untuk menghitung 5 ditambah 1.",
       "acceptedAnswers": [
         "expr 5 + 1"
       ],
@@ -1358,15 +2053,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 10,
         "printedPage": 110
-      }
+      },
+      "id": "SO-010-V111",
+      "question": "Tuliskan command expr untuk menghitung 5 ditambah 1.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-010-011",
       "practical": 10,
       "topic": "Aritmatika",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command expr untuk mengalikan nilai variabel A dengan 2.",
       "acceptedAnswers": [
         "expr $A \\* 2"
       ],
@@ -1375,15 +2071,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 10,
         "printedPage": 110
-      }
+      },
+      "id": "SO-010-V112",
+      "question": "Tuliskan command expr untuk mengalikan nilai variabel A dengan 2.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-011-001",
       "practical": 11,
       "topic": "Case",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan kata penutup untuk mengakhiri konstruksi case pada shell script.",
       "acceptedAnswers": [
         "esac"
       ],
@@ -1392,15 +2089,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 11,
         "printedPage": 117
-      }
+      },
+      "id": "SO-011-V113",
+      "question": "Tuliskan kata penutup untuk mengakhiri konstruksi case pada shell script.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-011-002",
       "practical": 11,
       "topic": "For Loop",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan header loop for untuk mengiterasi variabel F terhadap seluruh nama file di direktori aktif.",
       "acceptedAnswers": [
         "for F in *"
       ],
@@ -1409,15 +2107,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 11,
         "printedPage": 121
-      }
+      },
+      "id": "SO-011-V114",
+      "question": "Tuliskan header loop for untuk mengiterasi variabel F terhadap seluruh nama file di direktori aktif.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-011-003",
       "practical": 11,
       "topic": "While Loop",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan header while untuk mengulang selama variabel PILIH tidak sama dengan 4.",
       "acceptedAnswers": [
         "while [ $PILIH -ne 4 ]"
       ],
@@ -1426,15 +2125,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 11,
         "printedPage": 122
-      }
+      },
+      "id": "SO-011-V115",
+      "question": "Tuliskan header while untuk mengulang selama variabel PILIH tidak sama dengan 4.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-011-004",
       "practical": 11,
       "topic": "Dummy Instruction",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan instruksi dummy yang dapat digunakan sebagai kondisi loop tanpa henti.",
       "acceptedAnswers": [
         "while :"
       ],
@@ -1443,15 +2143,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 11,
         "printedPage": 123
-      }
+      },
+      "id": "SO-011-V116",
+      "question": "Tuliskan instruksi dummy yang dapat digunakan sebagai kondisi loop tanpa henti.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-011-005",
       "practical": 11,
       "topic": "Function",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan syntax deklarasi fungsi bernama F1 pada shell script.",
       "acceptedAnswers": [
         "F1() {"
       ],
@@ -1460,15 +2161,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 11,
         "printedPage": 125
-      }
+      },
+      "id": "SO-011-V117",
+      "question": "Tuliskan syntax deklarasi fungsi bernama F1 pada shell script.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-012-001",
       "practical": 12,
       "topic": "RPM Query",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menampilkan informasi rinci paket samba yang sudah terpasang.",
       "acceptedAnswers": [
         "rpm -qi samba"
       ],
@@ -1477,15 +2179,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 12,
         "printedPage": 134
-      }
+      },
+      "id": "SO-012-V118",
+      "question": "Menampilkan informasi rinci paket samba yang sudah terpasang.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-012-002",
       "practical": 12,
       "topic": "RPM Query",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menampilkan daftar file milik paket samba yang sudah terpasang.",
       "acceptedAnswers": [
         "rpm -ql samba"
       ],
@@ -1494,15 +2197,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 12,
         "printedPage": 134
-      }
+      },
+      "id": "SO-012-V119",
+      "question": "Menampilkan daftar file milik paket samba yang sudah terpasang.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-012-003",
       "practical": 12,
       "topic": "RPM Query",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menampilkan file konfigurasi paket samba.",
       "acceptedAnswers": [
         "rpm -qc samba"
       ],
@@ -1511,15 +2215,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 12,
         "printedPage": 134
-      }
+      },
+      "id": "SO-012-V120",
+      "question": "Menampilkan file konfigurasi paket samba.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-012-004",
       "practical": 12,
       "topic": "RPM Remove",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menghapus paket apache yang sudah terpasang.",
       "acceptedAnswers": [
         "rpm -e apache"
       ],
@@ -1528,15 +2233,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 12,
         "printedPage": 135
-      }
+      },
+      "id": "SO-012-V121",
+      "question": "Menghapus paket apache yang sudah terpasang.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-012-005",
       "practical": 12,
       "topic": "TAR",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengekstrak isi example.tar sambil menampilkan nama file yang diekstrak.",
       "acceptedAnswers": [
         "tar -xvf example.tar"
       ],
@@ -1545,15 +2251,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 12,
         "printedPage": 133
-      }
+      },
+      "id": "SO-012-V122",
+      "question": "Mengekstrak isi example.tar sambil menampilkan nama file yang diekstrak.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-012-006",
       "practical": 12,
       "topic": "GZIP",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk mendekompresi file desktop.tar.gz.",
       "acceptedAnswers": [
         "gzip -d desktop.tar.gz"
       ],
@@ -1562,15 +2269,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 12,
         "printedPage": 136
-      }
+      },
+      "id": "SO-012-V123",
+      "question": "Mendekompresi file desktop.tar.gz.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-013-001",
       "practical": 13,
       "topic": "AWK Field",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command AWK untuk mencetak field pertama dari file data.",
       "acceptedAnswers": [
         "awk '{ print $1 }' data"
       ],
@@ -1579,15 +2287,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 13,
         "printedPage": 139
-      }
+      },
+      "id": "SO-013-V124",
+      "question": "Tuliskan command AWK untuk mencetak field pertama dari file data.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-013-002",
       "practical": 13,
       "topic": "AWK Field",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command AWK untuk mencetak seluruh record dari file data.",
       "acceptedAnswers": [
         "awk '{ print $0 }' data"
       ],
@@ -1596,15 +2305,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 13,
         "printedPage": 139
-      }
+      },
+      "id": "SO-013-V125",
+      "question": "Tuliskan command AWK untuk mencetak seluruh record dari file data.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-013-003",
       "practical": 13,
       "topic": "AWK Pattern",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command AWK untuk mencetak field pertama, kedua, dan ketiga hanya ketika field ketiga tidak sama dengan 0.",
       "acceptedAnswers": [
         "awk '$3 != 0 {print $1, $2, $3 }' data"
       ],
@@ -1613,15 +2323,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 13,
         "printedPage": 139
-      }
+      },
+      "id": "SO-013-V126",
+      "question": "Tuliskan command AWK untuk mencetak field pertama, kedua, dan ketiga hanya ketika field ketiga tidak sama dengan 0.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-013-004",
       "practical": 13,
       "topic": "AWK Built-in",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command AWK untuk menampilkan nomor record, field pertama, field kedua, dan jumlah field.",
       "acceptedAnswers": [
         "awk '{ print NR, $1, $2, NF }' data"
       ],
@@ -1630,15 +2341,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 13,
         "printedPage": 139
-      }
+      },
+      "id": "SO-013-V127",
+      "question": "Tuliskan command AWK untuk menampilkan nomor record, field pertama, field kedua, dan jumlah field.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-013-005",
       "practical": 13,
       "topic": "AWK Script",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menjalankan script AWK bernama a.awk terhadap file data.",
       "acceptedAnswers": [
         "awk -f a.awk data"
       ],
@@ -1647,15 +2359,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 13,
         "printedPage": 139
-      }
+      },
+      "id": "SO-013-V128",
+      "question": "Menjalankan script AWK bernama a.awk terhadap file data.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-013-006",
       "practical": 13,
       "topic": "AWK Pattern",
       "type": "command",
       "difficulty": "hard",
-      "question": "Tuliskan pola AWK untuk memilih record yang mengandung teks Susie.",
       "acceptedAnswers": [
         "/Susie/ {print $1, $2 * $3}"
       ],
@@ -1664,15 +2377,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 13,
         "printedPage": 139
-      }
+      },
+      "id": "SO-013-V129",
+      "question": "Tuliskan pola AWK untuk memilih record yang mengandung teks Susie.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-014-001",
       "practical": 14,
       "topic": "AWK Separator",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan opsi AWK untuk menggunakan tanda titik koma sebagai field separator.",
       "acceptedAnswers": [
         "-F';'"
       ],
@@ -1681,15 +2395,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 14,
         "printedPage": 146
-      }
+      },
+      "id": "SO-014-V130",
+      "question": "Menggunakan tanda titik koma sebagai field separator.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-014-002",
       "practical": 14,
       "topic": "AWK Condition",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command AWK untuk mencetak field pertama dan ketiga saat field keenam kurang dari 30 pada awk.data.",
       "acceptedAnswers": [
         "awk -F';' '$6 < 30 { print $1, $3 }' awk.data"
       ],
@@ -1698,15 +2413,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 14,
         "printedPage": 146
-      }
+      },
+      "id": "SO-014-V131",
+      "question": "Tuliskan command AWK untuk mencetak field pertama dan ketiga saat field keenam kurang dari 30 pada awk.data.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-014-003",
       "practical": 14,
       "topic": "AWK Condition",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command AWK untuk mencetak field pertama dan ketiga ketika field keempat bernilai California.",
       "acceptedAnswers": [
         "awk -F';' '$4 == \"California\" { print $1, $3 }' awk.data"
       ],
@@ -1715,15 +2431,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 14,
         "printedPage": 146
-      }
+      },
+      "id": "SO-014-V132",
+      "question": "Tuliskan command AWK untuk mencetak field pertama dan ketiga ketika field keempat bernilai California.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-014-004",
       "practical": 14,
       "topic": "AWK Regex",
       "type": "command",
       "difficulty": "hard",
-      "question": "Tuliskan pola AWK untuk memilih record yang field pertamanya diawali huruf A sampai M.",
       "acceptedAnswers": [
         "/^[A-M]/ { print $0 }"
       ],
@@ -1732,15 +2449,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 14,
         "printedPage": 147
-      }
+      },
+      "id": "SO-014-V133",
+      "question": "Tuliskan pola AWK untuk memilih record yang field pertamanya diawali huruf A sampai M.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-014-005",
       "practical": 14,
       "topic": "AWK Pipe",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengambil permission dan nama file dari output ls -l menggunakan AWK.",
       "acceptedAnswers": [
         "ls -l | awk '{ print $1\" \"$9 }'"
       ],
@@ -1749,15 +2467,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 14,
         "printedPage": 147
-      }
+      },
+      "id": "SO-014-V134",
+      "question": "Mengambil permission dan nama file dari output ls -l menggunakan AWK.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-014-006",
       "practical": 14,
       "topic": "AWK BEGIN END",
       "type": "command",
       "difficulty": "hard",
-      "question": "Tuliskan deklarasi AWK untuk menetapkan field separator menjadi titik koma sebelum pemrosesan record.",
       "acceptedAnswers": [
         "BEGIN { FS=\";\" }"
       ],
@@ -1766,15 +2485,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 14,
         "printedPage": 147
-      }
+      },
+      "id": "SO-014-V135",
+      "question": "Menetapkan field separator menjadi titik koma sebelum pemrosesan record.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-015-001",
       "practical": 15,
       "topic": "Hardware Information",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menampilkan informasi perangkat saat proses boot secara bertahap per halaman.",
       "acceptedAnswers": [
         "dmesg | more"
       ],
@@ -1783,15 +2503,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 15,
         "printedPage": 152
-      }
+      },
+      "id": "SO-015-V136",
+      "question": "Menampilkan informasi perangkat saat proses boot secara bertahap per halaman.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-015-002",
       "practical": 15,
       "topic": "Hardware Information",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menampilkan informasi CPU dari proc filesystem.",
       "acceptedAnswers": [
         "cat /proc/cpuinfo"
       ],
@@ -1800,15 +2521,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 15,
         "printedPage": 153
-      }
+      },
+      "id": "SO-015-V137",
+      "question": "Menampilkan informasi CPU dari proc filesystem.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-015-003",
       "practical": 15,
       "topic": "Hardware Information",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menampilkan informasi memori dari proc filesystem.",
       "acceptedAnswers": [
         "cat /proc/meminfo"
       ],
@@ -1817,15 +2539,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 15,
         "printedPage": 153
-      }
+      },
+      "id": "SO-015-V138",
+      "question": "Menampilkan informasi memori dari proc filesystem.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-015-004",
       "practical": 15,
       "topic": "Hardware Information",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menampilkan versi kernel dari proc filesystem.",
       "acceptedAnswers": [
         "cat /proc/version"
       ],
@@ -1834,15 +2557,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 15,
         "printedPage": 154
-      }
+      },
+      "id": "SO-015-V139",
+      "question": "Menampilkan versi kernel dari proc filesystem.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-015-005",
       "practical": 15,
       "topic": "Hardware Information",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menampilkan informasi port I/O.",
       "acceptedAnswers": [
         "cat /proc/ioports"
       ],
@@ -1851,15 +2575,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 15,
         "printedPage": 154
-      }
+      },
+      "id": "SO-015-V140",
+      "question": "Menampilkan informasi port I/O.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-015-006",
       "practical": 15,
       "topic": "Hardware Information",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menampilkan lama waktu sistem Linux berjalan.",
       "acceptedAnswers": [
         "uptime"
       ],
@@ -1868,15 +2593,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 15,
         "printedPage": 154
-      }
+      },
+      "id": "SO-015-V141",
+      "question": "Menampilkan lama waktu sistem Linux berjalan.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-016-001",
       "practical": 16,
       "topic": "Filesystem",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menampilkan tipe filesystem pada partisi yang terpasang.",
       "acceptedAnswers": [
         "df -T"
       ],
@@ -1885,15 +2611,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 16,
         "printedPage": 156
-      }
+      },
+      "id": "SO-016-V142",
+      "question": "Menampilkan tipe filesystem pada partisi yang terpasang.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-016-002",
       "practical": 16,
       "topic": "Filesystem",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command du untuk menampilkan total penggunaan ruang direktori secara ringkas dan dalam format yang mudah dibaca.",
       "acceptedAnswers": [
         "du -sh"
       ],
@@ -1902,15 +2629,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 16,
         "printedPage": 156
-      }
+      },
+      "id": "SO-016-V143",
+      "question": "Tuliskan command du untuk menampilkan total penggunaan ruang direktori secara ringkas dan dalam format yang mudah dibaca.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-016-003",
       "practical": 16,
       "topic": "Filesystem",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk membuat filesystem ext2 pada perangkat /dev/fd0.",
       "acceptedAnswers": [
         "/sbin/mkfs.ext2 /dev/fd0"
       ],
@@ -1919,15 +2647,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 16,
         "printedPage": 157
-      }
+      },
+      "id": "SO-016-V144",
+      "question": "Membuat filesystem ext2 pada perangkat /dev/fd0.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-016-004",
       "practical": 16,
       "topic": "Filesystem",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk membuat filesystem FAT pada perangkat /dev/fd0.",
       "acceptedAnswers": [
         "/sbin/mkfs.msdos /dev/fd0"
       ],
@@ -1936,15 +2665,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 16,
         "printedPage": 157
-      }
+      },
+      "id": "SO-016-V145",
+      "question": "Membuat filesystem FAT pada perangkat /dev/fd0.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-016-005",
       "practical": 16,
       "topic": "Filesystem",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk melepas filesystem yang ter-mount pada /mnt/floppy.",
       "acceptedAnswers": [
         "umount /mnt/floppy"
       ],
@@ -1953,15 +2683,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 16,
         "printedPage": 157
-      }
+      },
+      "id": "SO-016-V146",
+      "question": "Melepas filesystem yang ter-mount pada /mnt/floppy.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-017-001",
       "practical": 17,
       "topic": "Process Administration",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command dasar untuk melihat status proses pada Linux.",
       "acceptedAnswers": [
         "ps"
       ],
@@ -1970,15 +2701,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 17,
         "printedPage": 158
-      }
+      },
+      "id": "SO-017-V147",
+      "question": "Tuliskan command dasar untuk melihat status proses pada Linux.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-017-002",
       "practical": 17,
       "topic": "Process Administration",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menampilkan daftar signal yang tersedia.",
       "acceptedAnswers": [
         "kill -l"
       ],
@@ -1987,15 +2719,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 17,
         "printedPage": 158
-      }
+      },
+      "id": "SO-017-V148",
+      "question": "Menampilkan daftar signal yang tersedia.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-017-003",
       "practical": 17,
       "topic": "Process Administration",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menampilkan informasi memori menggunakan utilitas free sesuai modul.",
       "acceptedAnswers": [
         "free -okt"
       ],
@@ -2004,15 +2737,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 17,
         "printedPage": 158
-      }
+      },
+      "id": "SO-017-V149",
+      "question": "Menampilkan informasi memori menggunakan utilitas free sesuai modul.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-017-004",
       "practical": 17,
       "topic": "Job Control",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengembalikan job nomor 1 ke background.",
       "acceptedAnswers": [
         "bg %1"
       ],
@@ -2021,15 +2755,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 17,
         "printedPage": 160
-      }
+      },
+      "id": "SO-017-V150",
+      "question": "Mengembalikan job nomor 1 ke background.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-017-005",
       "practical": 17,
       "topic": "Scheduling",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk melihat daftar antrian perintah at.",
       "acceptedAnswers": [
         "at -l"
       ],
@@ -2038,15 +2773,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 17,
         "printedPage": 161
-      }
+      },
+      "id": "SO-017-V151",
+      "question": "Melihat daftar antrian perintah at.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-017-006",
       "practical": 17,
       "topic": "Scheduling",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menampilkan daftar schedule crontab milik user.",
       "acceptedAnswers": [
         "crontab -l"
       ],
@@ -2055,15 +2791,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 17,
         "printedPage": 162
-      }
+      },
+      "id": "SO-017-V152",
+      "question": "Menampilkan daftar schedule crontab milik user.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-018-001",
       "practical": 18,
       "topic": "Boot Process",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk melihat konfigurasi init pada file /etc/inittab.",
       "acceptedAnswers": [
         "cat /etc/inittab"
       ],
@@ -2072,15 +2809,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 18,
         "printedPage": 174
-      }
+      },
+      "id": "SO-018-V153",
+      "question": "Melihat konfigurasi init pada file /etc/inittab.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-018-002",
       "practical": 18,
       "topic": "Runlevel",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk berpindah ke runlevel 3.",
       "acceptedAnswers": [
         "init 3"
       ],
@@ -2089,15 +2827,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 18,
         "printedPage": 176
-      }
+      },
+      "id": "SO-018-V154",
+      "question": "Berpindah ke runlevel 3.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-018-003",
       "practical": 18,
       "topic": "Runlevel",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk berpindah ke runlevel 5.",
       "acceptedAnswers": [
         "init 5"
       ],
@@ -2106,15 +2845,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 18,
         "printedPage": 176
-      }
+      },
+      "id": "SO-018-V155",
+      "question": "Berpindah ke runlevel 5.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-018-004",
       "practical": 18,
       "topic": "Boot Process",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk memulai X terminal GUI dari console VGA.",
       "acceptedAnswers": [
         "startx"
       ],
@@ -2123,15 +2863,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 18,
         "printedPage": 176
-      }
+      },
+      "id": "SO-018-V156",
+      "question": "Memulai X terminal GUI dari console VGA.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-018-005",
       "practical": 18,
       "topic": "Shutdown",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk melakukan shutdown melalui init.",
       "acceptedAnswers": [
         "init 0"
       ],
@@ -2140,15 +2881,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 18,
         "printedPage": 177
-      }
+      },
+      "id": "SO-018-V157",
+      "question": "Melakukan shutdown melalui init.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-018-006",
       "practical": 18,
       "topic": "Reboot",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk melakukan reboot melalui init.",
       "acceptedAnswers": [
         "init 6"
       ],
@@ -2157,15 +2899,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 18,
         "printedPage": 177
-      }
+      },
+      "id": "SO-018-V158",
+      "question": "Melakukan reboot melalui init.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-018-007",
       "practical": 18,
       "topic": "Service Management",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk melihat daftar service dan runlevel menggunakan chkconfig.",
       "acceptedAnswers": [
         "chkconfig --list"
       ],
@@ -2174,15 +2917,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 18,
         "printedPage": 180
-      }
+      },
+      "id": "SO-018-V159",
+      "question": "Melihat daftar service dan runlevel menggunakan chkconfig.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-018-008",
       "practical": 18,
       "topic": "Service Management",
       "type": "command",
       "difficulty": "hard",
-      "question": "Tuliskan command untuk menonaktifkan service sendmail pada runlevel 3 dan 5.",
       "acceptedAnswers": [
         "chkconfig --level 35 sendmail off"
       ],
@@ -2191,15 +2935,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 18,
         "printedPage": 181
-      }
+      },
+      "id": "SO-018-V160",
+      "question": "Menonaktifkan service sendmail pada runlevel 3 dan 5.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-018-009",
       "practical": 18,
       "topic": "Service Management",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk menghentikan service sendmail yang sedang berjalan.",
       "acceptedAnswers": [
         "service sendmail stop"
       ],
@@ -2208,15 +2953,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 18,
         "printedPage": 181
-      }
+      },
+      "id": "SO-018-V161",
+      "question": "Menghentikan service sendmail yang sedang berjalan.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-019-001",
       "practical": 19,
       "topic": "Network Configuration",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan path file konfigurasi interface eth0 pada CentOS sesuai modul.",
       "acceptedAnswers": [
         "/etc/sysconfig/network-scripts/ifcfg-eth0"
       ],
@@ -2225,15 +2971,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 19,
         "printedPage": 183
-      }
+      },
+      "id": "SO-019-V162",
+      "question": "Tuliskan path file konfigurasi interface eth0 pada CentOS sesuai modul.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-019-002",
       "practical": 19,
       "topic": "Network Configuration",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan nilai konfigurasi BOOTPROTO untuk memperoleh IP secara otomatis melalui DHCP.",
       "acceptedAnswers": [
         "BOOTPROTO=dhcp"
       ],
@@ -2242,15 +2989,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 19,
         "printedPage": 183
-      }
+      },
+      "id": "SO-019-V163",
+      "question": "Tuliskan nilai konfigurasi BOOTPROTO untuk memperoleh IP secara otomatis melalui DHCP.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-019-003",
       "practical": 19,
       "topic": "Network Configuration",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan baris konfigurasi untuk mengaktifkan interface eth0 saat boot.",
       "acceptedAnswers": [
         "ONBOOT=yes"
       ],
@@ -2259,15 +3007,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 19,
         "printedPage": 183
-      }
+      },
+      "id": "SO-019-V164",
+      "question": "Tuliskan baris konfigurasi untuk mengaktifkan interface eth0 saat boot.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-019-004",
       "practical": 19,
       "topic": "Network Configuration",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command ifconfig untuk mengatur IP 192.168.0.1 dengan netmask 255.255.255.0 pada eth0.",
       "acceptedAnswers": [
         "ifconfig eth0 192.168.0.1 255.255.255.0"
       ],
@@ -2276,15 +3025,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 19,
         "printedPage": 184
-      }
+      },
+      "id": "SO-019-V165",
+      "question": "Tuliskan command ifconfig untuk mengatur IP 192.168.0.1 dengan netmask 255.255.255.0 pada eth0.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-019-005",
       "practical": 19,
       "topic": "Samba",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menginstal paket Samba melalui yum.",
       "acceptedAnswers": [
         "yum install samba"
       ],
@@ -2293,15 +3043,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 19,
         "printedPage": 185
-      }
+      },
+      "id": "SO-019-V166",
+      "question": "Menginstal paket Samba melalui yum.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-019-006",
       "practical": 19,
       "topic": "Samba",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk membuat backup smb.conf menjadi smb.conf.back.",
       "acceptedAnswers": [
         "cp smb.conf smb.conf.back"
       ],
@@ -2310,15 +3061,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 19,
         "printedPage": 185
-      }
+      },
+      "id": "SO-019-V167",
+      "question": "Membuat backup smb.conf menjadi smb.conf.back.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-019-007",
       "practical": 19,
       "topic": "Samba",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengatur permission direktori data agar semua user memiliki read, write, dan execute.",
       "acceptedAnswers": [
         "chmod 777 data/"
       ],
@@ -2327,15 +3079,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 19,
         "printedPage": 186
-      }
+      },
+      "id": "SO-019-V168",
+      "question": "Mengatur permission direktori data agar semua user memiliki read, write, dan execute.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-019-008",
       "practical": 19,
       "topic": "Samba",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk me-restart layanan Samba.",
       "acceptedAnswers": [
         "service smb restart"
       ],
@@ -2344,15 +3097,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 19,
         "printedPage": 186
-      }
+      },
+      "id": "SO-019-V169",
+      "question": "Me-restart layanan Samba.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-019-009",
       "practical": 19,
       "topic": "Samba",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan command untuk mengaktifkan service smb saat boot menggunakan chkconfig.",
       "acceptedAnswers": [
         "chkconfig smb on"
       ],
@@ -2361,15 +3115,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 19,
         "printedPage": 186
-      }
+      },
+      "id": "SO-019-V170",
+      "question": "Mengaktifkan service smb saat boot menggunakan chkconfig.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-020-001",
       "practical": 20,
       "topic": "SSH",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menginstal SSH server dan client pada CentOS.",
       "acceptedAnswers": [
         "yum install openssh-server openssh-clients"
       ],
@@ -2378,15 +3133,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 20,
         "printedPage": 187
-      }
+      },
+      "id": "SO-020-V171",
+      "question": "Menginstal SSH server dan client pada CentOS.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-020-002",
       "practical": 20,
       "topic": "SSH",
       "type": "command",
       "difficulty": "easy",
-      "question": "Tuliskan command untuk menjalankan service SSH daemon.",
       "acceptedAnswers": [
         "service sshd start"
       ],
@@ -2395,15 +3151,16 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 20,
         "printedPage": 187
-      }
+      },
+      "id": "SO-020-V172",
+      "question": "Menjalankan service SSH daemon.",
+      "origin": "bank_lama_direvisi"
     },
     {
-      "id": "SO-020-003",
       "practical": 20,
       "topic": "SSH",
       "type": "command",
       "difficulty": "medium",
-      "question": "Tuliskan format command untuk melakukan remote login SSH ke alamat IP tujuan.",
       "acceptedAnswers": [
         "ssh username@ip_address"
       ],
@@ -2412,7 +3169,496 @@
         "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
         "practical": 20,
         "printedPage": 188
-      }
+      },
+      "id": "SO-020-V173",
+      "question": "Tuliskan format command untuk melakukan remote login SSH ke alamat IP tujuan.",
+      "origin": "bank_lama_direvisi"
+    },
+    {
+      "id": "SO-007-A174",
+      "practical": 7,
+      "topic": "History",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Ulangi tiga instruksi sebelumnya pada daftar history.",
+      "acceptedAnswers": [
+        "!!-3"
+      ],
+      "explanation": "!!-3 mengulang instruksi tiga perintah sebelumnya.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 7,
+        "printedPage": 55
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-007-A175",
+      "practical": 7,
+      "topic": "Directory Stack",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Simpan direktori aktif ke stack dan pindah ke direktori /etc.",
+      "acceptedAnswers": [
+        "pushd /etc"
+      ],
+      "explanation": "pushd menyimpan direktori aktif lalu berpindah ke direktori tujuan.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 7,
+        "printedPage": 57
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-007-A176",
+      "practical": 7,
+      "topic": "Directory Stack",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Kembali ke direktori sebelumnya menggunakan directory stack.",
+      "acceptedAnswers": [
+        "popd"
+      ],
+      "explanation": "popd mengambil direktori dari stack.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 7,
+        "printedPage": 57
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-007-A177",
+      "practical": 7,
+      "topic": "Alias",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Hapus alias bernama ll dari shell.",
+      "acceptedAnswers": [
+        "unalias ll"
+      ],
+      "explanation": "unalias menghapus alias yang telah dibuat.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 7,
+        "printedPage": 58
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-008-A178",
+      "practical": 8,
+      "topic": "Process Status",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Tampilkan status proses milik user studentX.",
+      "acceptedAnswers": [
+        "ps -u studentX"
+      ],
+      "explanation": "Opsi -u membatasi proses berdasarkan user.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 8,
+        "printedPage": 70
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-008-A179",
+      "practical": 8,
+      "topic": "Signal",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Kirim sinyal SIGTERM ke proses dengan PID 2468.",
+      "acceptedAnswers": [
+        "kill -15 2468"
+      ],
+      "explanation": "Nomor 15 adalah SIGTERM.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 8,
+        "printedPage": 71
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-008-A180",
+      "practical": 8,
+      "topic": "Signal",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Jalankan loop.sh sebagai proses background.",
+      "acceptedAnswers": [
+        "./loop.sh &"
+      ],
+      "explanation": "Tanda & menjalankan proses di background.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 8,
+        "printedPage": 71
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-009-A181",
+      "practical": 9,
+      "topic": "Word Count",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Hitung jumlah kata pada file laporan.txt.",
+      "acceptedAnswers": [
+        "wc -w laporan.txt"
+      ],
+      "explanation": "Opsi -w menghitung jumlah kata.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 9,
+        "printedPage": 83
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-009-A182",
+      "practical": 9,
+      "topic": "Head & Tail",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Tampilkan tiga baris terakhir file data.txt.",
+      "acceptedAnswers": [
+        "tail -3 data.txt"
+      ],
+      "explanation": "tail -3 menampilkan tiga baris terakhir.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 9,
+        "printedPage": 86
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-009-A183",
+      "practical": 9,
+      "topic": "Find",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Cari file bernama laporan.txt mulai dari direktori /home.",
+      "acceptedAnswers": [
+        "find /home -name laporan.txt"
+      ],
+      "explanation": "find mencari berdasarkan direktori awal dan nama file.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 9,
+        "printedPage": 87
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-010-A184",
+      "practical": 10,
+      "topic": "Shell Variable",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Tampilkan nilai variabel PATH.",
+      "acceptedAnswers": [
+        "echo $PATH"
+      ],
+      "explanation": "Variabel shell dipanggil dengan awalan $.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 10,
+        "printedPage": 91
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-010-A185",
+      "practical": 10,
+      "topic": "Read Input",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Baca input keyboard ke variabel PILIH.",
+      "acceptedAnswers": [
+        "read PILIH"
+      ],
+      "explanation": "read membaca input ke variabel.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 10,
+        "printedPage": 92
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-010-A186",
+      "practical": 10,
+      "topic": "Conditional",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Periksa apakah file data.txt merupakan file biasa.",
+      "acceptedAnswers": [
+        "[ -f data.txt ]"
+      ],
+      "explanation": "Opsi -f menguji apakah path merupakan file biasa.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 10,
+        "printedPage": 94
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-010-A187",
+      "practical": 10,
+      "topic": "Arithmetic",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Hitung 9 dikurangi 4 menggunakan expr.",
+      "acceptedAnswers": [
+        "expr 9 - 4"
+      ],
+      "explanation": "expr mengevaluasi operasi aritmatika.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 10,
+        "printedPage": 97
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-011-A188",
+      "practical": 11,
+      "topic": "Case",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Akhiri konstruksi case pada shell script.",
+      "acceptedAnswers": [
+        "esac"
+      ],
+      "explanation": "esac merupakan penutup konstruksi case.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 11,
+        "printedPage": 120
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-011-A189",
+      "practical": 11,
+      "topic": "For Loop",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Buat header for untuk mengulang nilai 1, 2, dan 3 pada variabel i.",
+      "acceptedAnswers": [
+        "for i in 1 2 3"
+      ],
+      "explanation": "for mengiterasi setiap nilai pada daftar.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 11,
+        "printedPage": 121
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-012-A190",
+      "practical": 12,
+      "topic": "RPM",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Tampilkan seluruh paket RPM yang telah terpasang.",
+      "acceptedAnswers": [
+        "rpm -qa"
+      ],
+      "explanation": "-q melakukan query dan -a memilih seluruh paket.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 12,
+        "printedPage": 133
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-012-A191",
+      "practical": 12,
+      "topic": "TAR",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Buat arsip backup.tar dari direktori data.",
+      "acceptedAnswers": [
+        "tar -cvf backup.tar data"
+      ],
+      "explanation": "-c membuat arsip, -v menampilkan proses, -f menentukan nama arsip.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 12,
+        "printedPage": 136
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-015-A192",
+      "practical": 15,
+      "topic": "Hardware Info",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Tampilkan informasi perangkat PCI pada sistem Linux.",
+      "acceptedAnswers": [
+        "lspci"
+      ],
+      "explanation": "lspci menampilkan perangkat PCI.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 15,
+        "printedPage": 153
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-016-A193",
+      "practical": 16,
+      "topic": "Filesystem",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Tampilkan penggunaan ruang filesystem yang sedang terpasang.",
+      "acceptedAnswers": [
+        "df"
+      ],
+      "explanation": "df menampilkan ruang filesystem.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 16,
+        "printedPage": 156
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-017-A194",
+      "practical": 17,
+      "topic": "Scheduling",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Lihat daftar antrian perintah at milik user.",
+      "acceptedAnswers": [
+        "at -l"
+      ],
+      "explanation": "at -l menampilkan daftar job at.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 17,
+        "printedPage": 161
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-018-A195",
+      "practical": 18,
+      "topic": "Runlevel",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Pindahkan sistem ke mode single user.",
+      "acceptedAnswers": [
+        "init 1"
+      ],
+      "explanation": "Runlevel 1 adalah single-user mode.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 18,
+        "printedPage": 166
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-018-A196",
+      "practical": 18,
+      "topic": "Runlevel",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Lakukan reboot sistem menggunakan perintah init.",
+      "acceptedAnswers": [
+        "init 6"
+      ],
+      "explanation": "Runlevel 6 digunakan untuk reboot.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 18,
+        "printedPage": 166
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-018-A197",
+      "practical": 18,
+      "topic": "Service",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Tampilkan daftar service dan status runlevel-nya.",
+      "acceptedAnswers": [
+        "chkconfig --list"
+      ],
+      "explanation": "chkconfig --list menampilkan status service pada runlevel.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 18,
+        "printedPage": 167
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-019-A198",
+      "practical": 19,
+      "topic": "Network",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Buka file konfigurasi interface eth0 pada CentOS menggunakan vi.",
+      "acceptedAnswers": [
+        "vim /etc/sysconfig/network-scripts/ifcfg-eth0"
+      ],
+      "explanation": "File tersebut merupakan konfigurasi interface eth0 pada modul.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 19,
+        "printedPage": 183
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-019-A199",
+      "practical": 19,
+      "topic": "Samba",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Restart layanan Samba setelah mengubah konfigurasi.",
+      "acceptedAnswers": [
+        "service smb restart"
+      ],
+      "explanation": "service smb restart memulai ulang layanan Samba.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 19,
+        "printedPage": 186
+      },
+      "origin": "tambahan_modul"
+    },
+    {
+      "id": "SO-020-A200",
+      "practical": 20,
+      "topic": "SSH",
+      "type": "command",
+      "difficulty": "medium",
+      "question": "Lakukan remote login ke user fadhly pada IP 192.168.0.1.",
+      "acceptedAnswers": [
+        "ssh fadhly@192.168.0.1"
+      ],
+      "explanation": "Format SSH adalah ssh username@ip_address.",
+      "reference": {
+        "module": "Buku Praktikum Sistem Operasi – Politeknik Caltex Riau (2014)",
+        "practical": 20,
+        "printedPage": 188
+      },
+      "origin": "tambahan_modul"
     }
   ]
 }
